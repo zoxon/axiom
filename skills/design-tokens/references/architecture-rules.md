@@ -121,6 +121,8 @@ Required states for interactive tokens:
 
 State completeness rule: if any non-default state exists for a token, all states in the set must exist.
 
+A state must be visible. If a state token has the same value as the default, another sign must show the state, such as a focus ring (`--border-interactive`). Write that in a comment on the token.
+
 ---
 
 ## 5. Surface model

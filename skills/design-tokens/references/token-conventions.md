@@ -55,6 +55,8 @@ Appended to interactive tokens. All states in the set must exist if any one of t
 --color-{name}-{step}       /* scale step: --color-gray-100, --color-gray-900 */
 ```
 
+A translucent value, such as an overlay or a scrim, is a palette value too. Give it a palette token with an alpha (`--color-black-alpha-50`) and let the semantic token (`--fill-overlay`) refer to it. Do not write `rgb(0 0 0 / 0.5)` in a semantic token.
+
 Scale steps follow conventional increments: 50, 100, 200, 300, 400, 500, 600, 700, 800, 900.
 
 ---

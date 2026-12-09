@@ -19,6 +19,8 @@ Before any action, locate the project's token files. Common patterns:
 
 If files aren't obvious, ask: "Where are your design tokens defined?" before proceeding.
 
+Then find out where the truth lives. A token file may be a copy of another file, generated, or described in a design document. Look for a header such as "kept equal to", a test that compares two files, and a decision document. In every audit and proposal, say which file the change must be made in, and which document or copy must change with it. If you did not check this, say so.
+
 For full architecture rules, read `references/architecture-rules.md`.
 For naming conventions, read `references/token-conventions.md`.
 
@@ -77,6 +79,7 @@ Perform a systematic audit and produce a structured report.
      - A token that does not follow `--{category}-{role}[-{state}]` and has no documented reason
      - Semantic tokens using raw values (hex, rgb) without a palette equivalent — reduces maintainability but doesn't break behavior
      - State gaps: interactive token has `hover` but missing `focus` or `disabled`
+     - A state token with the same value as the default token, with no other sign of the state (such as a focus ring). The state is then not visible.
      - Redundancy: two tokens with identical or overlapping semantic meaning
      - Documentation drift: token in file but not in docs, or documented but absent from file
 
@@ -126,6 +129,7 @@ Add one or more tokens to the system.
    --text-info: var(--color-blue);  /* informational inline text */
    ```
    If theme-sensitive, show the change for each theme too.
+   If the token is for a floating element (a menu, dialog, drawer, toast), state its z-index layer and its shadow level, and say how both are ordered against the neighbouring elements. Use an `--elevation-*` level when the project has the group or when an exact order is needed. Otherwise use a `--shadow-*` step and write the order in the proposal. Do not leave the order unsaid.
    If stateful, show the complete state family: default, hover, active/pressed, focus, disabled.
 
 4. Wait for confirmation. Apply on "go" / "confirm" / "yes" or equivalent in the user's language.
