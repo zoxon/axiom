@@ -146,6 +146,20 @@ Two groups describe shadows. Use each for its own purpose.
 - An elevation token may refer to a shadow token. It adds the order, not a new value.
 - Use `--shadow-*` for a decoration. Use `--elevation-*` when two floating elements must show which one is on top.
 
+### 5.2 Z-index
+
+Two groups describe stacking. Use each for its own purpose.
+
+| Group | Use | Example |
+|-------|-----|---------|
+| `--z-index-{n}` and `--z-index-max` | Numbers. The order of elements inside one layer, and a last resort. | A badge above an image, an item over its neighbour |
+| `--z-index-{layer}` | Names. The layers of the page. | `dropdown`, `sticky`, `fixed`, `backdrop`, `modal`, `tooltip` |
+
+- Every named layer is above every number. Only `max` is above the named layers.
+- Keep the order of the named layers the same as the order of `--elevation-*`.
+- Do not write a z-index number in UI code. Use a number token or a named layer.
+- Use `max` only with a comment that gives the reason.
+
 ---
 
 ## 6. System colors

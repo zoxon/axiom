@@ -152,14 +152,14 @@ Common scale steps: 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64.
 /* Numeric levels for compositing within a layer */
 --z-index-0 through --z-index-5
 
-/* Named levels for specific UI roles */
---z-index-dropdown   /* 1000+ */
+/* Named levels for specific UI roles (the layers of the page) */
+--z-index-dropdown   /* above every number token */
 --z-index-sticky
 --z-index-fixed
 --z-index-backdrop
 --z-index-modal
 --z-index-tooltip
---z-index-max        /* 9999, emergency escape hatch */
+--z-index-max        /* 9999, last resort; add a comment that says why */
 ```
 
 ---
