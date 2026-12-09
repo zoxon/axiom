@@ -12,6 +12,8 @@ The rules have three levels. An audit reports each level in its own way.
 
 The layers and the groups are the architecture. A site needs the same groups almost always: colour roles, text roles, borders, spacing, radius, shadows, z-index, and type. The names inside a group are a recommended default. A project may use other names when it documents them in one place and uses them in the same way everywhere.
 
+Going beyond the recommended set is never a violation when the project needs it. Examples: more levels of shadow, elevation, or surface; more palette families; a brand or accent colour with its own semantic tokens; more spacing steps; a new group such as motion, focus, or control size. The audit asks for three things only: the token follows the pattern of its group, it has no duplicate meaning, and it is documented.
+
 ---
 
 ## 1. Three-layer model
@@ -122,7 +124,7 @@ State completeness rule: if any non-default state exists for a token, all states
 
 ## 5. Surface model
 
-A fixed set of surface levels. Add a level only with a documented reason.
+These are the recommended surface levels. A project may add more levels when it needs them, for example a second elevated level, and documents each one.
 
 | Token | Usage |
 |-------|-------|
@@ -173,7 +175,9 @@ System colors are strictly semantic — functional feedback only.
 | `danger` | Errors, destructive actions, failure states |
 | `info` | Informational states |
 
-Forbidden: decorative usage, brand accents, UI styling without semantic meaning.
+Forbidden: decorative use of the system colors.
+
+A brand, accent, or decorative colour is not a system colour. A project that needs one adds its own semantic tokens, for example `--fill-accent` and `--text-accent`. This is an extension, not a violation.
 
 ---
 
@@ -186,7 +190,22 @@ Typography is role-based, not value-based. Direct px/rem values in UI code are f
 - `--font-secondary` → headings, emphasis (must not be used for body content)
 - `--font-mono` → code, monospace content
 
-### 7.2 Font size roles (current system — 10 roles)
+### 7.2 Font size: scale and roles
+
+Two groups describe sizes, like `--shadow-*` and `--elevation-*`. Both approaches are valid. A project may use one or both.
+
+| Group | Names | Use |
+|-------|-------|-----|
+| Scale | `--font-size-xs`, `-sm`, `-md`, `-lg`, `-xl`, `-2xl` | Base sizes with no UI meaning |
+| Roles | `--font-size-{role}` | A UI meaning: caption, body, label, title, heading, display |
+
+A role does one of two things:
+- It uses a base size: `--font-size-body: var(--font-size-md)`.
+- It makes a subclass: a role with its own size name, such as `--font-size-body-md`, `--font-size-heading-h1`, or `--font-size-display-2xl`. The subclass may also use a base size.
+
+`src/tokens/typography.css` uses subclasses. The table below shows roles without subclasses. The same two groups apply to line height and weight.
+
+#### Example: roles without subclasses
 | Token | Approx size | Usage |
 |-------|-------------|-------|
 | `--font-size-caption` | 12px | Metadata, hints, timestamps |
@@ -230,7 +249,7 @@ Typography is theme-agnostic. Theme variants may affect color and contrast, but 
 
 Compact scale with fractional values for fine control. The scale is defined in the token source.
 
-Valid spacing values are the tokens defined in `--space-*`. New values require architectural justification — no ad-hoc numeric additions.
+Valid spacing values are the tokens defined in `--space-*`. A project may add a step when it needs one. The new step follows the scale pattern and is documented. Do not use ad-hoc numeric values in UI code.
 
 Naming: `--space-{n}` where n is a numeric suffix matching the scale (e.g., `--space-4` = 1rem).
 

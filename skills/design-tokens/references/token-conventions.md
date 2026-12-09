@@ -108,6 +108,8 @@ Font roles (semantic, not family names):
 --font-mono       /* code, monospace */
 ```
 
+Font size has two groups. The scale (`--font-size-sm`, `-md`, `-lg`) names base sizes. The roles name a UI meaning and use a base size or a subclass of the role (`--font-size-body-md`, `--font-size-heading-h1`). Both approaches are valid.
+
 Font size roles (semantic, not values):
 ```css
 --font-size-caption   /* smallest: hints, timestamps, metadata */

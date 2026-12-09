@@ -236,7 +236,7 @@ If any non-default state exists (`-hover`), the full state set must exist: `hove
 Proposals must follow the same rule. Do not present partial state-family snippets.
 
 **Surface model**
-Fixed set: `background` → `surface` → `elevated`, plus `overlay` for the backdrop. Add a level only with a documented reason.
+Recommended: `background` → `surface` → `elevated`, plus `overlay` for the backdrop. A project may add levels when it needs them. Ask for their documentation, and do not report them as a violation.
 
 **Shadow and elevation**
 `--shadow-*` is for any shadow. `--elevation-*` is for floating elements, or where the order of heights must be exact like z-index. Keep the order of `--elevation-*` the same as `--z-index-*`.
