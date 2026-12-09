@@ -1,5 +1,19 @@
 # Architecture Rules — Design Tokens System
 
+## 0. How strict each rule is
+
+The rules have three levels. An audit reports each level in its own way.
+
+| Level | What it covers | Audit result |
+|-------|----------------|--------------|
+| Rule | The layers, the groups, semantic tokens in UI code, themes that override semantic tokens only, complete state sets | Violation |
+| Recommendation | The names of the groups and of the tokens inside a group, as in `src/tokens/` | Warning |
+| Extension | A new group or a new token that follows the same pattern and is documented | Allowed |
+
+The layers and the groups are the architecture. A site needs the same groups almost always: colour roles, text roles, borders, spacing, radius, shadows, z-index, and type. The names inside a group are a recommended default. A project may use other names when it documents them in one place and uses them in the same way everywhere.
+
+---
+
 ## 1. Three-layer model
 
 The system has exactly three layers. Each layer has a strict role.
@@ -21,7 +35,7 @@ Semantic categories:
 - `fill` → surfaces, backgrounds, interactive fills
 - `text` → all typography colors
 - `border` → stroke system
-- `elevation` → shadow system
+- `elevation` → shadow of floating elements, in ordered levels (see section 5.1)
 
 ### 1.3 Component Layer (optional, not in files)
 - Aliases of semantic tokens only
@@ -108,7 +122,7 @@ State completeness rule: if any non-default state exists for a token, all states
 
 ## 5. Surface model
 
-Exactly three surface levels. No more without architectural review.
+A fixed set of surface levels. Add a level only with a documented reason.
 
 | Token | Usage |
 |-------|-------|
@@ -116,6 +130,21 @@ Exactly three surface levels. No more without architectural review.
 | `--fill-surface` | Cards, containers, panels |
 | `--fill-elevated` | Modals, overlays, popovers |
 | `--fill-overlay` | Backdrop overlays (semi-transparent) |
+
+Surface order, from the lowest to the highest: `background`, `surface`, `elevated`. `overlay` covers the page behind a modal element.
+
+### 5.1 Shadow and elevation
+
+Two groups describe shadows. Use each for its own purpose.
+
+| Group | Use | Example |
+|-------|-----|---------|
+| `--shadow-*` | Any shadow, with no order between the levels. A size scale. | A card, an input, a button |
+| `--elevation-*` | A floating element, or any case where the order of the heights must be exact, as with z-index. | Menu, popover, drawer, dialog, toast |
+
+- A higher `--elevation-{n}` means a higher element. Keep the order the same as the order of `--z-index-*`.
+- An elevation token may refer to a shadow token. It adds the order, not a new value.
+- Use `--shadow-*` for a decoration. Use `--elevation-*` when two floating elements must show which one is on top.
 
 ---
 

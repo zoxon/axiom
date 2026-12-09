@@ -1,6 +1,8 @@
 :root {
   /* Slate */
   --color-white: #ffffff;
+  --color-black-alpha-50: rgb(0 0 0 / 0.5);
+  --color-black-alpha-70: rgb(0 0 0 / 0.7);
   --color-slate-50: #f8fafc;
   --color-slate-100: #f1f5f9;
   --color-slate-200: #e2e8f0;

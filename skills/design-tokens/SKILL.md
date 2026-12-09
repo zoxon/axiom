@@ -78,9 +78,10 @@ Perform a systematic audit and produce a structured report.
    - **Violations** (must fix):
      - Semantic tokens (`--fill-*`, `--text-*`, `--border-*`) referencing palette tokens from another semantic token
      - Layer leakage: palette token used directly in component or UI file
-     - Naming violations: tokens not following `--{category}-{role}[-{state}]` pattern
      - Theme incompleteness: if theme variants exist, semantic token overridden in one variant but missing from another
    - **Warnings** (should fix):
+     - Names that differ from the recommended names of `references/token-conventions.md`. If the project documents its own names and uses them in one way, do not report it.
+     - A token that does not follow `--{category}-{role}[-{state}]` and has no documented reason
      - Semantic tokens using raw values (hex, rgb) without a palette equivalent — reduces maintainability but doesn't break behavior
      - State gaps: interactive token has `hover` but missing `focus` or `disabled`
      - Redundancy: two tokens with identical or overlapping semantic meaning
@@ -219,13 +220,13 @@ Full rules in `references/architecture-rules.md`. These are the invariants:
 
 **Layer contract**
 - Palette (`--color-*`) → raw values only, never referenced directly in UI
-- Semantic (`--fill-*`, `--text-*`, `--border-*`, `--elevation-*`) → UI always uses these
+- Semantic (`--fill-*`, `--text-*`, `--border-*`, `--shadow-*`, `--elevation-*`) → UI always uses these
 - Theme variants are optional. If present, overrides change semantic tokens only, never palette or layout tokens.
 
 **Naming pattern**
 `--{category}-{role}[-{state}]`
 
-Valid categories: `fill`, `text`, `border`, `elevation`, `font`, `font-size`, `line-height`, `space`, `border-radius`, `z-index`, `breakpoint`, `transition`, `color` (palette only)
+Recommended categories (the project may add documented ones): `fill`, `text`, `border`, `shadow`, `elevation`, `font`, `font-size`, `line-height`, `space`, `border-radius`, `z-index`, `breakpoint`, `transition`, `color` (palette only)
 
 **Theme completeness**
 Theme switching is not required. If a project defines theme variants, every semantic token overridden in one variant must be handled consistently across the other variants.
@@ -235,7 +236,13 @@ If any non-default state exists (`-hover`), the full state set must exist: `hove
 Proposals must follow the same rule. Do not present partial state-family snippets.
 
 **Surface model**
-Exactly 3 levels: `background` → `surface` → `elevated`. No more without architectural justification.
+Fixed set: `background` → `surface` → `elevated`, plus `overlay` for the backdrop. Add a level only with a documented reason.
+
+**Shadow and elevation**
+`--shadow-*` is for any shadow. `--elevation-*` is for floating elements, or where the order of heights must be exact like z-index. Keep the order of `--elevation-*` the same as `--z-index-*`.
+
+**How strict**
+The layers and the groups are rules. The names inside a group are recommended. A new group or token that follows the pattern is an extension: allow it and ask for its documentation.
 
 **System colors**
 `success`, `warning`, `danger`, `info` → functional/feedback use only. Never decorative.

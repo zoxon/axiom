@@ -1,0 +1,11 @@
+/*
+ * Elevation: the shadow of a floating element.
+ * A higher number means a higher element. Keep this order the same as the z-index order.
+ * The values come from the shadow tokens, so the themes of the shadows apply here too.
+ */
+:root {
+  --elevation-1: var(--shadow-sm); /* raised: cards, sticky bars */
+  --elevation-2: var(--shadow-md); /* menus, popovers, drawers */
+  --elevation-3: var(--shadow-lg); /* dialogs */
+  --elevation-4: var(--shadow-xl); /* toasts above dialogs */
+}

@@ -1,5 +1,7 @@
 # Token Conventions
 
+> The groups below are the architecture. The token names inside a group are the recommended default. A project may add groups and tokens that follow the same pattern. See "How strict each rule is" in `architecture-rules.md`.
+
 ## Naming pattern
 
 ```css
@@ -18,7 +20,8 @@ Every token name must be readable without seeing its value. The name is the cont
 | `fill` | Semantic | Backgrounds, surfaces, interactive fills | `--fill-background`, `--fill-interactive` |
 | `text` | Semantic | Typography colors | `--text-primary`, `--text-muted` |
 | `border` | Semantic | Stroke colors | `--border-base`, `--border-interactive` |
-| `elevation` | Semantic | Shadow values | `--elevation-1`, `--elevation-4` |
+| `shadow` | Semantic | Any shadow, as a size scale | `--shadow-sm`, `--shadow-lg` |
+| `elevation` | Semantic | The shadow of a floating element, in ordered levels like z-index | `--elevation-1`, `--elevation-4` |
 | `font` | Layout | Font family roles | `--font-primary`, `--font-mono` |
 | `font-size` | Layout | Typography scale | `--font-size-body`, `--font-size-heading` |
 | `line-height` | Layout | Line height scale | `--line-height-tight`, `--line-height-normal` |
@@ -80,7 +83,8 @@ Scale steps follow conventional increments: 50, 100, 200, 300, 400, 500, 600, 70
 ```css
 --border-base         /* default strokes */
 --border-strong       /* emphasized strokes */
---border-interactive  /* focused/active borders */
+--border-subtle       /* quiet dividers */
+--border-interactive  /* optional: focused/active borders (not in tokens.css) */
 --border-{state}      /* system: success, warning, danger */
 ```
 

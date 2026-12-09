@@ -51,6 +51,7 @@ src/
     spacing.css
     radius.css
     shadows.css
+    elevation.css
     z-index.css
 examples/
   basic/
@@ -73,11 +74,16 @@ It intentionally does not include components, JavaScript, build steps, or a them
 
 ## Token contract
 
+The layers and the groups are the architecture. The names inside a group are the recommended default.
+
 - `--color-*` tokens are palette values. Do not use them directly in UI code.
-- `--fill-*`, `--text-*`, and `--border-*` tokens are semantic UI tokens.
-- Components should use semantic tokens only.
+- `--fill-*`, `--text-*`, and `--border-*` tokens are semantic UI tokens. Components use semantic tokens only.
+- `--shadow-*` tokens are shadows of any kind, as a size scale.
+- `--elevation-*` tokens are the shadows of floating elements, in ordered levels. Keep their order the same as `--z-index-*`.
 - Layout tokens (`--space-*`, `--border-radius-*`, typography, z-index) are theme agnostic.
 - System tokens (`success`, `warning`, `danger`, `info`) are for feedback states only.
+
+An audit reports a broken layer or group as a violation. It reports a name that differs from the recommended one as a warning. A new group or token that follows the same pattern and is documented is an extension, and it is allowed.
 
 ## Agent skills
 

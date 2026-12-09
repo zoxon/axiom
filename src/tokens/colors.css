@@ -2,6 +2,8 @@
   /* Background */
   --fill-background: var(--color-white);
   --fill-surface: var(--color-slate-50);
+  --fill-elevated: var(--color-white);
+  --fill-overlay: var(--color-black-alpha-50);
   --fill-subtle: var(--color-slate-100);
   --fill-muted: var(--color-slate-200);
   --fill-inverse: var(--color-slate-900);
@@ -54,6 +56,8 @@
   /* Background */
   --fill-background: var(--color-slate-900);
   --fill-surface: var(--color-slate-800);
+  --fill-elevated: var(--color-slate-700);
+  --fill-overlay: var(--color-black-alpha-70);
   --fill-subtle: var(--color-slate-700);
   --fill-muted: var(--color-slate-600);
   --fill-inverse: var(--color-slate-50);
