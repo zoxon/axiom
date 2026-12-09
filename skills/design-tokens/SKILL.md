@@ -30,18 +30,19 @@ If the project uses `@zoxon/axiom`, treat Axiom as the source of rules and optio
 
 First determine how it is used:
 - Package consumer: imports `@zoxon/axiom/tokens.css` or `@zoxon/axiom/src/tokens/*`.
-- Local source: has `packages/axiom/` in the repository.
+- Axiom repository: the root has `tokens.css` and `src/tokens/`, and `package.json` is named `@zoxon/axiom`.
+- Local copy: a folder such as `packages/axiom/` holds a copy of the Axiom tokens.
 - Rule-only: copied `skills/design-tokens/` or references Axiom docs but owns its own tokens.
 
 Then determine the target scope:
 - Existing project/site: edit that project's own token files and usages, e.g. root `src/tokens/`.
-- Axiom package: edit `packages/axiom/src/tokens/` and package docs/examples.
+- Axiom itself: edit `src/tokens/` in the Axiom repository, and its docs and examples.
 - Mixed monorepo: do not assume `packages/axiom/` is the target; follow the user's requested scope.
 
 Rules:
 - For package consumers, do not edit files inside `node_modules/@zoxon/axiom`; create local overrides after the Axiom import.
-- For local source, edit canonical files in `packages/axiom/src/tokens/`; keep `tokens.css` as the entrypoint.
-- For existing project/site work in a repo that also contains `packages/axiom/`, use the project token files as the target unless the user explicitly asks to change Axiom itself.
+- For the Axiom repository, edit the canonical files in `src/tokens/`; keep `tokens.css` as the entrypoint.
+- For existing project/site work in a repo that also contains a local copy of Axiom, use the project token files as the target unless the user explicitly asks to change Axiom itself.
 - For rule-only projects, apply the architecture rules to the project's own token files.
 - Theme switching is product-owned. If themes exist, override semantic tokens only.
 - When overriding a stateful token family, show the complete family in the proposal. Do not show partial examples that omit required states.

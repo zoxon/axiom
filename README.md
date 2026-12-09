@@ -3,7 +3,7 @@
   <img src="brand/readme-header-light.svg" width="520" alt="Axiom: portable design tokens and rules for design systems and agents">
 </picture>
 
-Axiom is a portable foundation for design systems: CSS tokens, design rules, and agent skills. It is universal, can be used independently from Lui, and may later become a separate package. It has no JavaScript runtime and no framework dependency.
+Axiom is a portable foundation for design systems: CSS tokens, design rules, and agent skills. It works with any framework or none. It has no JavaScript runtime and no framework dependency.
 
 The name is intentional: an axiom is a base truth that everything else is built from. For this system, the semantic contract, token rules, and architecture rules are the foundation.
 
@@ -17,7 +17,7 @@ You can use it in three ways:
 2. Take `tokens.css` as a ready base and override values for your product.
 3. Use the `design-tokens` skill to audit an existing site, update its tokens, or create a new design system from the rules.
 
-The full foundation is described in `DESIGN.md` and in `skills/design-tokens/`.
+The full rules are in `skills/design-tokens/references/`: `architecture-rules.md` for the layers and groups, and `token-conventions.md` for the names.
 
 ## Use the tokens
 
@@ -65,8 +65,8 @@ skills/
 
 The design system is only:
 
-- rules for how tokens are named and used
-- CSS custom properties in `src/tokens/`
+- rules for the layers and groups of tokens, and the recommended names
+- CSS custom properties in `src/tokens/`, as one ready implementation of the recommended names
 
 `tokens.css` is a package entrypoint that imports `src/tokens/index.css`.
 
