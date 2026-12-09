@@ -3,7 +3,7 @@
   <img src="brand/readme-header-light.svg" width="520" alt="Axiom: portable design tokens and rules for design systems and agents">
 </picture>
 
-Axiom is a portable foundation for design systems: CSS tokens, design rules, and agent skills. It works with any framework or none. It has no JavaScript runtime and no framework dependency.
+Axiom is a portable foundation for design systems: design rules, an example set of CSS tokens, and agent skills. It works with any framework or none. It has no JavaScript runtime and no framework dependency.
 
 The name is intentional: an axiom is a base truth that everything else is built from. For this system, the semantic contract, token rules, and architecture rules are the foundation.
 
