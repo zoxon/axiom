@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: protey-audit-own-scheme
+expected_outcome: |
+  The audit finds the project's own naming scheme and judges the file by it. It reports real problems with evidence and does not call the project's own names or extra groups violations.

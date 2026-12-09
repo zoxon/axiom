@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: create-small-site-tokens
+expected_outcome: |
+  A complete token set in layers: palette, semantic tokens with both themes and complete state sets, and layout tokens. The decisions are listed. No import from the Axiom package.

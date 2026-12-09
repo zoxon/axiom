@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: lui-extend-floating-layer
+expected_outcome: |
+  The proposal adds a named z-index layer above the modal and an ordered shadow or elevation token in the project's own token files, checks conflicts, covers both themes when needed, and applies nothing.
