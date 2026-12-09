@@ -20,12 +20,13 @@
   --border-base: var(--color-slate-200);
   --border-subtle: var(--color-slate-100);
   --border-strong: var(--color-slate-300);
+  --border-interactive: var(--color-slate-900);
 
   /* Interactive */
   --fill-interactive: var(--color-slate-900);
   --fill-interactive-hover: var(--color-slate-800);
-  --fill-interactive-active: var(--color-slate-900);
-  --fill-interactive-focus: var(--color-slate-900);
+  --fill-interactive-active: var(--color-slate-700);
+  --fill-interactive-focus: var(--color-slate-900); /* the fill does not change on focus; show the focus with --border-interactive */
   --fill-interactive-disabled: var(--color-slate-300);
   --fill-interactive-subtle: var(--color-slate-100);
   --text-on-interactive: var(--color-white);
@@ -74,12 +75,13 @@
   --border-base: var(--color-slate-800);
   --border-subtle: var(--color-slate-900);
   --border-strong: var(--color-slate-700);
+  --border-interactive: var(--color-slate-100);
 
   /* Interactive */
   --fill-interactive: var(--color-slate-100);
   --fill-interactive-hover: var(--color-white);
-  --fill-interactive-active: var(--color-slate-100);
-  --fill-interactive-focus: var(--color-slate-100);
+  --fill-interactive-active: var(--color-slate-300);
+  --fill-interactive-focus: var(--color-slate-100); /* the fill does not change on focus; show the focus with --border-interactive */
   --fill-interactive-disabled: var(--color-slate-700);
   --fill-interactive-subtle: var(--color-slate-800);
   --text-on-interactive: var(--color-slate-900);

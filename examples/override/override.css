@@ -28,6 +28,7 @@
   --text-on-interactive: var(--color-white);
   --border-base: var(--color-warm-200);
   --border-strong: var(--color-warm-500);
+  --border-interactive: var(--color-warm-800);
 }
 
 body {

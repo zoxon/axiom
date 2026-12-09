@@ -5,7 +5,7 @@ The delta stands for the Greek letter, and for the sign of a definition that nee
 
 ## Colours
 
-All colours come from `src/tokens/palette.css`. Use the token, not a copy of the hex value.
+All colours come from `examples/tokens/palette.css`. Use the token, not a copy of the hex value.
 
 | Use | Ground | Mark colour | Token |
 |---|---|---|---|

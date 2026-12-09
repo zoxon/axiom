@@ -1,0 +1,12 @@
+/*
+ * Elevation: the shadow of a floating element, in ordered levels.
+ * A higher number means a higher element. Keep this order the same as the z-index order.
+ * The values come from the shadow tokens, so the themes of the shadows apply here too.
+ * Choose in your project which component uses which level, and write it in the project docs.
+ */
+:root {
+  --elevation-1: var(--shadow-sm); /* the lowest level */
+  --elevation-2: var(--shadow-md);
+  --elevation-3: var(--shadow-lg);
+  --elevation-4: var(--shadow-xl); /* the highest level */
+}

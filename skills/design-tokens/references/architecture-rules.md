@@ -7,7 +7,7 @@ The rules have three levels. An audit reports each level in its own way.
 | Level | What it covers | Audit result |
 |-------|----------------|--------------|
 | Rule | The layers, the groups, semantic tokens in UI code, themes that override semantic tokens only, complete state sets | Violation |
-| Recommendation | The names of the groups and of the tokens inside a group, as in `src/tokens/` | Warning |
+| Recommendation | The names of the groups and of the tokens inside a group, as in `examples/tokens/` | Warning |
 | Extension | A new group or a new token that follows the same pattern and is documented | Allowed |
 
 The layers and the groups are the architecture. A site needs the same groups almost always: colour roles, text roles, borders, spacing, radius, shadows, z-index, and type. The names inside a group are a recommended default. A project may use other names when it documents them in one place and uses them in the same way everywhere.
@@ -25,13 +25,13 @@ The system has exactly three layers. Each layer has a strict role.
 - Token names: `--color-{name}` or `--color-{name}-{variant}`
 - Never referenced in UI code directly
 - Only referenced by the semantic layer
-- Located in the token source, commonly `src/tokens/palette.css`
+- Located in the token source, commonly `palette.css`
 
 ### 1.2 Semantic Layer (primary system)
 - Defines UI meaning and behavior
 - Token names: `--{category}-{role}[-{state}]`
 - UI code must only use semantic tokens, never palette tokens
-- Located in the token source, commonly `src/tokens/colors.css`
+- Located in the token source, commonly `colors.css`
 
 Semantic categories:
 - `fill` → surfaces, backgrounds, interactive fills
@@ -54,11 +54,12 @@ Theme switching is optional and is not part of the design-system contract. A pro
 If theme variants exist, they override semantic tokens. Layout primitives (spacing, typography, radius, z-index) are theme-agnostic.
 
 ### 2.1 File structure
-- `tokens.css` — package entrypoint
-- `src/tokens/index.css` — canonical token entrypoint
-- `src/tokens/palette.css` — raw palette values
-- `src/tokens/colors.css` — semantic color tokens and optional theme variants
-- `src/tokens/typography.css`, `spacing.css`, `radius.css`, `shadows.css`, `z-index.css` — theme-agnostic tokens unless the project explicitly chooses otherwise
+The example in `examples/tokens/` uses this structure. A project may split the files in another way.
+
+- `index.css` — the entrypoint that imports the other files
+- `palette.css` — raw palette values
+- `colors.css` — semantic color tokens and optional theme variants
+- `typography.css`, `spacing.css`, `radius.css`, `shadows.css`, `z-index.css` — theme-agnostic tokens unless the project explicitly chooses otherwise
 
 ### 2.2 Theme completeness rule
 Only applies when a project defines theme variants. Every semantic token overridden in one variant should be intentionally handled in the other variants.
@@ -203,7 +204,7 @@ A role does one of two things:
 - It uses a base size: `--font-size-body: var(--font-size-md)`.
 - It makes a subclass: a role with its own size name, such as `--font-size-body-md`, `--font-size-heading-h1`, or `--font-size-display-2xl`. The subclass may also use a base size.
 
-`src/tokens/typography.css` uses subclasses. The table below shows roles without subclasses. The same two groups apply to line height and weight.
+`examples/tokens/typography.css` uses subclasses. The table below shows roles without subclasses. The same two groups apply to line height and weight.
 
 #### Example: roles without subclasses
 | Token | Approx size | Usage |

@@ -2,7 +2,7 @@
   "name": "@zoxon/axiom",
   "type": "module",
   "version": "1.0.0",
-  "description": "Portable design-system foundation: CSS tokens, rules, and agent skills.",
+  "description": "Portable design-system foundation: rules, an example token set, and agent skills.",
   "keywords": [
     "agent-skills",
     "css",
@@ -12,14 +12,7 @@
   "author": "Konstantin Velichko",
   "license": "MIT",
   "packageManager": "pnpm@10.33.0",
-  "sideEffects": [
-    "./tokens.css",
-    "./src/tokens/*.css"
-  ],
   "exports": {
-    ".": "./tokens.css",
-    "./tokens.css": "./tokens.css",
-    "./src/tokens/*": "./src/tokens/*",
     "./skills/design-tokens": "./skills/design-tokens/SKILL.md"
   },
   "bin": {
@@ -30,9 +23,7 @@
     "LICENSE",
     "bin",
     "examples",
-    "skills",
-    "src",
-    "tokens.css"
+    "skills"
   ],
   "engines": {
     "node": ">=18"

@@ -84,7 +84,7 @@ Scale steps follow conventional increments: 50, 100, 200, 300, 400, 500, 600, 70
 --border-base         /* default strokes */
 --border-strong       /* emphasized strokes */
 --border-subtle       /* quiet dividers */
---border-interactive  /* optional: focused/active borders (not in tokens.css) */
+--border-interactive  /* focused/active borders and the focus ring */
 --border-{state}      /* system: success, warning, danger */
 ```
 
